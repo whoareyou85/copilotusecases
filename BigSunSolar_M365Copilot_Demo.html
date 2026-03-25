@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Microsoft 365 Copilot for Big Sun Solar</title>
+<style>
+  :root {
+    --navy: #0F1F3D;
+    --navy-light: #1a3560;
+    --orange: #FF6B35;
+    --orange-light: #ff8f66;
+    --gold: #FFD700;
+    --white: #FFFFFF;
+    --light-gray: #F5F7FA;
+    --mid-gray: #E2E8F0;
+    --dark-gray: #64748B;
+    --text: #1E293B;
+    --green: #22C55E;
+    --blue: #3B82F6;
+    --red: #EF4444;
+    --purple: #8B5CF6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(15, 31, 61, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-brand .sun-icon { font-size: 1.6rem; }
+  .nav-brand span { color: var(--white); font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; }
+  .nav-brand .ms-badge {
+    background: var(--orange); color: white; font-size: 0.65rem;
+    padding: 2px 8px; border-radius: 20px; font-weight: 600; letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    padding: 8px 16px; border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: white; background: rgba(255,107,53,0.2); }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #0d3060 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 100px 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 60% 40%, rgba(255,107,53,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 30% 70%, rgba(255,215,0,0.08) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { 0%{opacity:0.7;transform:scale(1);} 100%{opacity:1;transform:scale(1.05);} }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,53,0.15); border: 1px solid rgba(255,107,53,0.4);
+    color: var(--orange); padding: 8px 20px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; color: white;
+    line-height: 1.15; margin-bottom: 1.25rem; letter-spacing: -0.02em;
+  }
+  .hero h1 .highlight { color: var(--orange); }
+  .hero h1 .highlight-gold { color: var(--gold); }
+  .hero p {
+    font-size: 1.15rem; color: rgba(255,255,255,0.75); max-width: 680px;
+    margin: 0 auto 2.5rem; line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 2rem; font-weight: 800; color: var(--gold); }
+  .hero-stat .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange); color: white; padding: 14px 32px;
+    border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 0.95rem;
+    transition: all 0.2s; box-shadow: 0 4px 20px rgba(255,107,53,0.4);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,53,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1); color: white; padding: 14px 32px;
+    border-radius: 50px; font-weight: 600; text-decoration: none; font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.25); transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  /* ========== SECTIONS ========== */
+  section { padding: 80px 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-label {
+    display: inline-block; background: rgba(255,107,53,0.1); color: var(--orange);
+    padding: 5px 16px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-header h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; color: var(--navy); margin-bottom: 0.75rem; }
+  .section-header p { color: var(--dark-gray); font-size: 1.05rem; max-width: 600px; margin: 0 auto; line-height: 1.7; }
+
+  /* ========== USE CASES ========== */
+  #use-cases { background: var(--light-gray); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 2.5rem; }
+  .filter-btn {
+    padding: 9px 22px; border-radius: 50px; border: 2px solid var(--mid-gray);
+    background: white; color: var(--dark-gray); font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .filter-btn.active { background: var(--navy); border-color: var(--navy); color: white; }
+  .use-cases-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;
+  }
+  .uc-card {
+    background: white; border-radius: 16px; padding: 1.75rem;
+    border: 1px solid var(--mid-gray); transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    opacity: 0; transform: translateY(20px);
+  }
+  .uc-card.visible { opacity: 1; transform: translateY(0); transition: all 0.4s ease; }
+  .uc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); border-color: var(--orange); }
+  .uc-card.hidden { display: none; }
+  .uc-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .uc-icon { font-size: 2rem; flex-shrink: 0; width: 52px; height: 52px; background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(255,215,0,0.1)); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .uc-meta {}
+  .uc-dept {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 50px; margin-bottom: 6px; display: inline-block;
+  }
+  .dept-sales { background: rgba(59,130,246,0.1); color: #2563EB; }
+  .dept-operations { background: rgba(34,197,94,0.1); color: #16A34A; }
+  .dept-finance { background: rgba(168,85,247,0.1); color: #7C3AED; }
+  .dept-hr { background: rgba(245,158,11,0.1); color: #D97706; }
+  .dept-it { background: rgba(239,68,68,0.1); color: #DC2626; }
+  .dept-leadership { background: rgba(15,31,61,0.1); color: var(--navy); }
+  .uc-title { font-weight: 700; font-size: 1rem; color: var(--navy); }
+  .uc-desc { color: var(--dark-gray); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1rem; }
+  .uc-app { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem; }
+  .uc-app span { background: rgba(15,31,61,0.06); padding: 3px 10px; border-radius: 50px; }
+  .prompt-box {
+    background: linear-gradient(135deg, #f8faff, #f0f4ff);
+    border: 1px solid #dbeafe; border-radius: 10px; padding: 12px 14px;
+    position: relative;
+  }
+  .prompt-label { font-size: 0.65rem; font-weight: 700; color: #6366F1; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+  .prompt-text { font-size: 0.82rem; color: #374151; font-style: italic; line-height: 1.5; }
+
+  /* ========== APP REPLACEMENTS ========== */
+  #replacements { background: white; }
+  .replace-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; }
+  .replace-card {
+    border-radius: 14px; border: 1px solid var(--mid-gray); overflow: hidden;
+    transition: all 0.3s; opacity: 0; transform: translateY(20px);
+  }
+  .replace-card.visible { opacity: 1; transform: translateY(0); transition: all 0.4s ease; }
+  .replace-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+  .replace-card.keep { border-left: 4px solid #22C55E; }
+  .replace-card.replace { border-left: 4px solid var(--orange); }
+  .replace-header { padding: 1.25rem 1.25rem 0.75rem; background: var(--light-gray); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .replace-current { display: flex; align-items: center; gap: 8px; }
+  .replace-icon { font-size: 1.5rem; }
+  .replace-name { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+  .replace-category { font-size: 0.7rem; color: var(--dark-gray); font-weight: 500; }
+  .diff-badge {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 50px;
+  }
+  .diff-easy { background: rgba(34,197,94,0.15); color: #16A34A; }
+  .diff-medium { background: rgba(245,158,11,0.15); color: #D97706; }
+  .diff-complex { background: rgba(239,68,68,0.15); color: #DC2626; }
+  .diff-na { background: rgba(100,116,139,0.15); color: var(--dark-gray); }
+  .replace-body { padding: 1rem 1.25rem 1.25rem; }
+  .replace-arrow { text-align: center; font-size: 1.2rem; color: var(--orange); margin: 0.5rem 0; }
+  .ms-replacement { display: flex; align-items: center; gap: 8px; }
+  .ms-icon { font-size: 1.4rem; }
+  .ms-product { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+  .ms-match { font-size: 0.78rem; color: var(--dark-gray); margin-top: 4px; }
+  .keep-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(34,197,94,0.1); color: #16A34A; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 50px; margin-top: 8px; }
+
+  /* ========== ROI CALCULATOR ========== */
+  #roi { background: linear-gradient(135deg, var(--navy), var(--navy-light)); }
+  #roi .section-header h2 { color: white; }
+  #roi .section-header p { color: rgba(255,255,255,0.7); }
+  #roi .section-label { background: rgba(255,107,53,0.25); }
+  .roi-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 2rem; max-width: 900px; margin: 0 auto;
+    backdrop-filter: blur(10px);
+  }
+  .roi-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+  .roi-input-group label { display: block; color: rgba(255,255,255,0.8); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+  .roi-input-group input[type="number"] {
+    width: 100%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+    color: white; padding: 12px 16px; border-radius: 10px; font-size: 1rem; font-weight: 600;
+    outline: none; transition: border 0.2s;
+  }
+  .roi-input-group input:focus { border-color: var(--orange); }
+  .roi-input-group input::placeholder { color: rgba(255,255,255,0.4); }
+  .slider-wrap { display: flex; align-items: center; gap: 12px; }
+  .roi-input-group input[type="range"] {
+    flex: 1; appearance: none; height: 5px; border-radius: 5px;
+    background: rgba(255,255,255,0.2); outline: none; cursor: pointer;
+  }
+  .roi-input-group input[type="range"]::-webkit-slider-thumb {
+    appearance: none; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--orange); cursor: pointer; transition: 0.2s;
+  }
+  .roi-input-group input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .slider-val { color: var(--gold); font-weight: 700; min-width: 40px; text-align: right; }
+  .roi-calc-btn {
+    display: block; width: 100%; background: var(--orange); color: white;
+    border: none; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; margin-bottom: 2rem;
+  }
+  .roi-calc-btn:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .roi-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+  .roi-result {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.25rem; text-align: center;
+  }
+  .roi-result .r-val { font-size: 1.75rem; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+  .roi-result .r-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em; }
+  .roi-payback { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(255,215,0,0.1)); border-color: rgba(255,107,53,0.3); }
+  .roi-payback .r-val { color: var(--orange); font-size: 2rem; }
+
+  /* ========== GET STARTED ========== */
+  #started { background: var(--light-gray); }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+  .step-card {
+    background: white; border-radius: 16px; padding: 2rem; text-align: center;
+    border: 1px solid var(--mid-gray); transition: all 0.3s;
+    opacity: 0; transform: translateY(20px);
+  }
+  .step-card.visible { opacity: 1; transform: translateY(0); }
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+  .step-num { width: 48px; height: 48px; background: var(--orange); color: white; border-radius: 50%; font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+  .step-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .step-card p { font-size: 0.88rem; color: var(--dark-gray); line-height: 1.6; }
+  .contact-card {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 20px; padding: 2.5rem; text-align: center; color: white; max-width: 600px; margin: 0 auto;
+  }
+  .contact-card .avatar { width: 64px; height: 64px; background: var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem; font-weight: 800; }
+  .contact-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+  .contact-card .role { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .contact-card a { color: var(--orange); text-decoration: none; font-weight: 600; }
+  .contact-card a:hover { text-decoration: underline; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.6); text-align: center;
+    padding: 2rem; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  footer strong { color: white; }
+  footer .footer-logos { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { animation: fadeInUp 0.6s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .use-cases-grid, .replace-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="sun-icon">☀️</span>
+    <div>
+      <span>Big Sun Solar</span>
+      <span style="color:rgba(255,255,255,0.5); font-weight:300; margin:0 6px;">×</span>
+      <span>Microsoft 365</span>
+    </div>
+    <span class="ms-badge">Copilot</span>
+  </div>
+  <div class="nav-links">
+    <a href="#use-cases">Use Cases</a>
+    <a href="#replacements">App Replacements</a>
+    <a href="#roi">ROI Calculator</a>
+    <a href="#started">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge fade-in">🤖 AI-Powered Productivity for Solar</div>
+    <h1 class="fade-in delay-1">
+      Supercharge <span class="highlight">Big Sun Solar</span><br>
+      with <span class="highlight-gold">Microsoft 365 Copilot</span>
+    </h1>
+    <p class="fade-in delay-2">
+      Bring AI-powered productivity to every corner of your solar business — from drafting proposals for the City of San Antonio to coordinating field crews across Texas.
+    </p>
+    <div class="hero-stats fade-in delay-2">
+      <div class="hero-stat"><div class="num">44</div><div class="lbl">Employees</div></div>
+      <div class="hero-stat"><div class="num">5+</div><div class="lbl">hrs saved/week/person</div></div>
+      <div class="hero-stat"><div class="num">$11M</div><div class="lbl">SA City Project Value</div></div>
+      <div class="hero-stat"><div class="num">15+</div><div class="lbl">Replaceable Tools</div></div>
+    </div>
+    <div class="hero-btns fade-in delay-3">
+      <a href="#use-cases" class="btn-primary">🚀 Explore Use Cases</a>
+      <a href="#roi" class="btn-secondary">💰 Calculate ROI</a>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="use-cases">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">✨ Copilot in Action</span>
+      <h2>M365 Copilot Use Cases for Big Sun Solar</h2>
+      <p>See how every team at Big Sun can leverage AI across their daily workflows — tailored to the solar industry.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Departments</button>
+      <button class="filter-btn" data-filter="sales">☀️ Sales</button>
+      <button class="filter-btn" data-filter="operations">⚙️ Operations</button>
+      <button class="filter-btn" data-filter="finance">💰 Finance</button>
+      <button class="filter-btn" data-filter="hr">👥 HR</button>
+      <button class="filter-btn" data-filter="it">🖥️ IT</button>
+      <button class="filter-btn" data-filter="leadership">🏆 Leadership</button>
+    </div>
+
+    <div class="use-cases-grid" id="ucGrid">
+
+      <!-- SALES -->
+      <div class="uc-card" data-dept="sales">
+        <div class="uc-header">
+          <div class="uc-icon">📄</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-sales">Sales</span>
+            <div class="uc-title">Draft Solar Proposals Instantly</div>
+          </div>
+        </div>
+        <p class="uc-desc">Use Copilot in Word to generate fully customized solar proposals for clients across manufacturing, auto dealerships, nonprofits, and municipalities — complete with ROI projections and IRA incentive details.</p>
+        <div class="uc-app">🔵 <span>Copilot in Word</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Draft a solar proposal for a 500kW rooftop installation for an auto dealership in San Antonio, TX including ROI projections, environmental impact, and IRA incentive details."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="sales">
+        <div class="uc-header">
+          <div class="uc-icon">📧</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-sales">Sales</span>
+            <div class="uc-title">Summarize Client Email Threads</div>
+          </div>
+        </div>
+        <p class="uc-desc">Instantly catch up on lengthy client email chains — like City of San Antonio project threads — without reading every message. Surface open questions and next steps in seconds.</p>
+        <div class="uc-app">📬 <span>Copilot in Outlook</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Summarize this email thread with the City of San Antonio and highlight open questions, action items, and next steps."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="sales">
+        <div class="uc-header">
+          <div class="uc-icon">🎯</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-sales">Sales</span>
+            <div class="uc-title">Prep for Client Sales Calls</div>
+          </div>
+        </div>
+        <p class="uc-desc">Walk into every sales meeting fully prepared. Copilot in Teams summarizes past interactions and surfaces key insights — perfect before calls with accounts like Vitesco Technologies or Rush Enterprises.</p>
+        <div class="uc-app">💬 <span>Copilot in Teams</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Summarize my last 3 meetings with Vitesco Technologies and suggest talking points for today's follow-up call."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="sales">
+        <div class="uc-header">
+          <div class="uc-icon">✉️</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-sales">Sales</span>
+            <div class="uc-title">Generate Lead Follow-Up Emails</div>
+          </div>
+        </div>
+        <p class="uc-desc">Never let a warm lead go cold. Copilot drafts personalized follow-up emails in seconds, referencing specific conversations, products, and incentives relevant to each prospect.</p>
+        <div class="uc-app">📬 <span>Copilot in Outlook</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Draft a follow-up email to a hotel property manager who attended our solar canopy webinar, referencing the 30% IRA tax incentive and Big Sun's work with Baywood Hotels."</div>
+        </div>
+      </div>
+
+      <!-- OPERATIONS -->
+      <div class="uc-card" data-dept="operations">
+        <div class="uc-header">
+          <div class="uc-icon">📊</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-operations">Operations</span>
+            <div class="uc-title">Track Project Milestones</div>
+          </div>
+        </div>
+        <p class="uc-desc">Get instant project status updates across all active installations. Copilot in Planner and Teams keeps project managers aligned on outstanding tasks, blockers, and owners across multi-site programs like Harris County.</p>
+        <div class="uc-app">📋 <span>Copilot in Teams + Planner</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"What are the outstanding tasks for the Harris County solar project, who owns each item, and what is the current completion percentage?"</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="operations">
+        <div class="uc-header">
+          <div class="uc-icon">🔧</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-operations">Operations</span>
+            <div class="uc-title">Create Installation Checklists</div>
+          </div>
+        </div>
+        <p class="uc-desc">Generate comprehensive, standardized installation SOPs for rooftop and canopy solar projects — covering safety protocols, permitting, commissioning steps, and TDLR compliance.</p>
+        <div class="uc-app">📝 <span>Copilot in Word</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Create a detailed rooftop solar installation checklist for a 200kW commercial project including OSHA safety requirements, TX TDLR permit steps, and commissioning procedures."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="operations">
+        <div class="uc-header">
+          <div class="uc-icon">👷</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-operations">Operations</span>
+            <div class="uc-title">Coordinate Field Crews</div>
+          </div>
+        </div>
+        <p class="uc-desc">Draft daily crew briefings, site assignments, and shift schedules across multiple San Antonio job sites — saving an operations manager 30+ minutes every morning.</p>
+        <div class="uc-app">💬 <span>Copilot in Teams</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Create a daily crew briefing for our 3 installation teams working across San Antonio this week, including site addresses, tasks, safety notes, and contact info."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="operations">
+        <div class="uc-header">
+          <div class="uc-icon">📋</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-operations">Operations</span>
+            <div class="uc-title">Summarize Permit & Compliance Docs</div>
+          </div>
+        </div>
+        <p class="uc-desc">Digest complex Texas TDLR regulation updates, municipal permitting requirements, and utility interconnect documents instantly — without reading 50-page PDFs.</p>
+        <div class="uc-app">📄 <span>Copilot in Word / Teams</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Summarize the key changes in this updated Texas TDLR solar installation requirements document and flag anything that affects our current project workflows."</div>
+        </div>
+      </div>
+
+      <!-- FINANCE -->
+      <div class="uc-card" data-dept="finance">
+        <div class="uc-header">
+          <div class="uc-icon">💸</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-finance">Finance</span>
+            <div class="uc-title">Analyze Software Subscription Costs</div>
+          </div>
+        </div>
+        <p class="uc-desc">With 15+ software subscriptions, quickly identify overlapping tools, underutilized licenses, and consolidation opportunities — turning your cost spreadsheet into actionable savings insights.</p>
+        <div class="uc-app">📊 <span>Copilot in Excel</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Analyze our monthly software subscription data, identify tools with overlapping capabilities, and create a summary showing estimated annual savings from consolidation."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="finance">
+        <div class="uc-header">
+          <div class="uc-icon">🏛️</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-finance">Finance</span>
+            <div class="uc-title">Build IRA Incentive Financial Models</div>
+          </div>
+        </div>
+        <p class="uc-desc">Model the financial impact of the 30% IRA solar tax credit and direct pay mechanism for municipal and nonprofit clients — create investor-grade analysis without a financial analyst.</p>
+        <div class="uc-app">📊 <span>Copilot in Excel</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Build a 25-year financial model showing the IRA direct pay impact on a $2M municipal solar project including NPV, IRR, payback period, and annual savings projections."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="finance">
+        <div class="uc-header">
+          <div class="uc-icon">📈</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-finance">Finance</span>
+            <div class="uc-title">Generate Monthly Financial Summaries</div>
+          </div>
+        </div>
+        <p class="uc-desc">Automatically summarize monthly project revenue by customer segment, compare actuals vs. budget, and highlight variances — turning raw NetSuite data into executive-ready reports.</p>
+        <div class="uc-app">📊 <span>Copilot in Excel + Word</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Summarize this month's project revenue by customer segment (municipal, commercial, nonprofit), highlight any budget variances, and draft an executive summary."</div>
+        </div>
+      </div>
+
+      <!-- HR -->
+      <div class="uc-card" data-dept="hr">
+        <div class="uc-header">
+          <div class="uc-icon">🎓</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-hr">HR</span>
+            <div class="uc-title">Onboard New Solar Technicians</div>
+          </div>
+        </div>
+        <p class="uc-desc">Create comprehensive onboarding plans for new field and office hires — from 30-60-90 day milestones to safety certifications and tool access setup — in minutes not hours.</p>
+        <div class="uc-app">📝 <span>Copilot in Word + Teams</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Create a 30-60-90 day onboarding plan for a new solar installation technician at Big Sun Solar, including safety training, certifications, tool access, and mentorship milestones."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="hr">
+        <div class="uc-header">
+          <div class="uc-icon">📌</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-hr">HR</span>
+            <div class="uc-title">Draft Job Descriptions Faster</div>
+          </div>
+        </div>
+        <p class="uc-desc">Recruit top talent faster with compelling, accurate job descriptions. As Big Sun grows its internship program and full-time hiring, Copilot drafts roles tailored to Texas solar industry standards.</p>
+        <div class="uc-app">📝 <span>Copilot in Word</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Write a job description for a Solar Project Manager with 3+ years of commercial EPC experience in Texas, emphasizing permitting, subcontractor management, and municipal client relationships."</div>
+        </div>
+      </div>
+
+      <!-- IT -->
+      <div class="uc-card" data-dept="it">
+        <div class="uc-header">
+          <div class="uc-icon">⚡</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-it">IT</span>
+            <div class="uc-title">Automate Workflows with Power Automate</div>
+          </div>
+        </div>
+        <p class="uc-desc">Replace Zapier with secure, Microsoft-native automation. Copilot helps build Power Automate flows in plain English — automating permit status alerts, project notifications, and approval workflows.</p>
+        <div class="uc-app">🔄 <span>Copilot + Power Automate</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Create a Power Automate flow that sends an automatic Teams notification to the project manager whenever a permit status field is updated in our SharePoint project tracker."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="it">
+        <div class="uc-header">
+          <div class="uc-icon">🔐</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-it">IT</span>
+            <div class="uc-title">Manage Software Access & Licenses</div>
+          </div>
+        </div>
+        <p class="uc-desc">With 15+ software tools and 44 employees, staying on top of license usage is critical. Use Copilot to audit access, flag inactive accounts, and optimize license spend across the organization.</p>
+        <div class="uc-app">🛡️ <span>Microsoft Entra ID + Copilot</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"List all users with access to HelioScope and Smartsheet, flag accounts inactive for 30+ days, and draft a recommendation for license optimization."</div>
+        </div>
+      </div>
+
+      <!-- LEADERSHIP -->
+      <div class="uc-card" data-dept="leadership">
+        <div class="uc-header">
+          <div class="uc-icon">📰</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-leadership">Leadership</span>
+            <div class="uc-title">Generate Executive Briefings</div>
+          </div>
+        </div>
+        <p class="uc-desc">CEO and VP-level summaries of project pipeline, revenue performance, and strategic risks — ready for Monday morning leadership reviews without hours of manual prep work.</p>
+        <div class="uc-app">📊 <span>Copilot in Word + Excel</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Create an executive summary of our Q1 project pipeline including total project value, active installations by segment, key wins, top risks, and revenue vs. target."</div>
+        </div>
+      </div>
+
+      <div class="uc-card" data-dept="leadership">
+        <div class="uc-header">
+          <div class="uc-icon">🎤</div>
+          <div class="uc-meta">
+            <span class="uc-dept dept-leadership">Leadership</span>
+            <div class="uc-title">Build Board Presentation Decks</div>
+          </div>
+        </div>
+        <p class="uc-desc">Turn raw data and meeting notes into polished board-ready PowerPoint presentations. Copilot handles structure, design suggestions, and content — so leadership focuses on the message, not the slides.</p>
+        <div class="uc-app">📊 <span>Copilot in PowerPoint</span></div>
+        <div class="prompt-box">
+          <div class="prompt-label">✨ Try this prompt</div>
+          <div class="prompt-text">"Build a 10-slide executive presentation on Big Sun Solar's 2025 community impact, including the City of San Antonio 13.1MW program, MWh generated, jobs created, and 2026 growth strategy."</div>
+        </div>
+      </div>
+
+    </div><!-- /ucGrid -->
+  </div>
+</section>
+
+<!-- APP REPLACEMENTS -->
+<section id="replacements">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">🔄 Tool Consolidation</span>
+      <h2>Current Apps → Microsoft Replacements</h2>
+      <p>Based on Big Sun Solar's actual software subscriptions — see which tools can be replaced with your M365 license and where to keep best-in-class solar tools.</p>
+    </div>
+
+    <div class="replace-grid" id="replaceGrid">
+
+      <!-- Communication -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">💬</div><div><div class="replace-name">Slack</div><div class="replace-category">Communication</div></div></div>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Microsoft Teams</div><div class="ms-match">Chat, Channels, File Sharing, Meetings, Apps & Bots</div></div></div>
+        </div>
+      </div>
+
+      <!-- Video -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">📹</div><div><div class="replace-name">Zoom</div><div class="replace-category">Video Meetings</div></div></div>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Teams Meetings</div><div class="ms-match">HD Video, Webinars, PSTN Calling, AI Meeting Recaps</div></div></div>
+        </div>
+      </div>
+
+      <!-- File Storage -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">📦</div><div><div class="replace-name">Dropbox</div><div class="replace-category">File Storage</div></div></div>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">OneDrive + SharePoint</div><div class="ms-match">Personal & Team Storage, DLP, External Sharing</div></div></div>
+        </div>
+      </div>
+
+      <!-- Google Workspace -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🔵</div><div><div class="replace-name">Google Workspace</div><div class="replace-category">Productivity Suite</div></div></div>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Microsoft 365 (E3/E5)</div><div class="ms-match">Exchange, Docs, Calendar, Teams, Mobile Mgmt (Intune)</div></div></div>
+        </div>
+      </div>
+
+      <!-- Notion -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">📓</div><div><div class="replace-name">Notion</div><div class="replace-category">Knowledge Base</div></div></div>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">SharePoint + Loop + OneNote</div><div class="ms-match">Team Workspaces, Collaborative Pages, Databases (Lists)</div></div></div>
+        </div>
+      </div>
+
+      <!-- Trello/Smartsheet -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">📋</div><div><div class="replace-name">Smartsheet / Trello</div><div class="replace-category">Project Management</div></div></div>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Planner + Project for the Web</div><div class="ms-match">Kanban Boards, Gantt Charts, Task Dependencies</div></div></div>
+        </div>
+      </div>
+
+      <!-- Zapier -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">⚡</div><div><div class="replace-name">Zapier</div><div class="replace-category">Workflow Automation</div></div></div>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Power Automate</div><div class="ms-match">No/Low-Code Automation, RPA, 1000+ Connectors</div></div></div>
+        </div>
+      </div>
+
+      <!-- ChatGPT -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🤖</div><div><div class="replace-name">ChatGPT (8 users)</div><div class="replace-category">AI Assistant</div></div></div>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Microsoft 365 Copilot</div><div class="ms-match">AI across ALL M365 apps — Secure, Compliant, Enterprise-grade</div></div></div>
+        </div>
+      </div>
+
+      <!-- Zoho Sign -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">✍️</div><div><div class="replace-name">Zoho Sign</div><div class="replace-category">E-Signature</div></div></div>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Adobe Sign for Teams / Syntex</div><div class="ms-match">E-Signature natively in Teams & SharePoint</div></div></div>
+        </div>
+      </div>
+
+      <!-- Zoho Vault -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🔑</div><div><div class="replace-name">Zoho Vault</div><div class="replace-category">Password Management</div></div></div>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Microsoft Entra ID</div><div class="ms-match">SSO, MFA, Passwordless, Identity & Access Management</div></div></div>
+        </div>
+      </div>
+
+      <!-- NetSuite -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🏢</div><div><div class="replace-name">NetSuite</div><div class="replace-category">ERP / Accounting</div></div></div>
+          <span class="diff-badge diff-complex">Complex</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">🟦</div><div><div class="ms-product">Dynamics 365 Business Central</div><div class="ms-match">Finance, ERP, Reporting, Inventory — with Copilot built in</div></div></div>
+        </div>
+      </div>
+
+      <!-- Postmark -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">📮</div><div><div class="replace-name">Postmark</div><div class="replace-category">Transactional Email</div></div></div>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">☁️</div><div><div class="ms-product">Azure Communication Services</div><div class="ms-match">Transactional Email API at scale, DKIM, suppression lists</div></div></div>
+        </div>
+      </div>
+
+      <!-- Twilio -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">📱</div><div><div class="replace-name">Twilio</div><div class="replace-category">SMS / Voice API</div></div></div>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">☁️</div><div><div class="ms-product">Azure Communication Services</div><div class="ms-match">Programmable SMS, PSTN/VoIP, Chat APIs, UI SDKs</div></div></div>
+        </div>
+      </div>
+
+      <!-- Heroku -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">☁️</div><div><div class="replace-name">Heroku</div><div class="replace-category">App Hosting</div></div></div>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">☁️</div><div><div class="ms-product">Azure App Service</div><div class="ms-match">PaaS Web Apps, Container Apps, CI/CD with GitHub Actions</div></div></div>
+        </div>
+      </div>
+
+      <!-- Sentry -->
+      <div class="replace-card replace">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🛡️</div><div><div class="replace-name">Sentry</div><div class="replace-category">App Monitoring</div></div></div>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">⬇️ Replace with</div>
+          <div class="ms-replacement"><div class="ms-icon">☁️</div><div><div class="ms-product">Azure Monitor (App Insights)</div><div class="ms-match">Performance Monitoring, Distributed Tracing, Alerts</div></div></div>
+        </div>
+      </div>
+
+      <!-- KEEP: HelioScope -->
+      <div class="replace-card keep">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🌞</div><div><div class="replace-name">HelioScope</div><div class="replace-category">Solar Design Software</div></div></div>
+          <span class="diff-badge diff-na">Keep</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">✅ Recommended to keep</div>
+          <div class="ms-replacement"><div class="ms-icon">🌞</div><div><div class="ms-product">No Microsoft Equivalent</div><div class="ms-match">Best-in-class solar system design & shading analysis</div></div></div>
+          <div class="keep-badge">✅ Solar-Specific — Keep as-is</div>
+        </div>
+      </div>
+
+      <!-- KEEP: SolarSuccess -->
+      <div class="replace-card keep">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🏗️</div><div><div class="replace-name">SolarSuccess</div><div class="replace-category">Solar ERP / Field Mgmt</div></div></div>
+          <span class="diff-badge diff-na">Keep</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">✅ Recommended to keep</div>
+          <div class="ms-replacement"><div class="ms-icon">🏗️</div><div><div class="ms-product">No Microsoft Equivalent</div><div class="ms-match">Solar-specific project & field operations management</div></div></div>
+          <div class="keep-badge">✅ Solar-Specific — Keep as-is</div>
+        </div>
+      </div>
+
+      <!-- KEEP: PVSYST -->
+      <div class="replace-card keep">
+        <div class="replace-header">
+          <div class="replace-current"><div class="replace-icon">🔬</div><div><div class="replace-name">PVSYST</div><div class="replace-category">Energy Simulation</div></div></div>
+          <span class="diff-badge diff-na">Keep</span>
+        </div>
+        <div class="replace-body">
+          <div class="replace-arrow">✅ Recommended to keep</div>
+          <div class="ms-replacement"><div class="ms-icon">🔬</div><div><div class="ms-product">No Microsoft Equivalent</div><div class="ms-match">Industry-standard solar energy yield simulation tool</div></div></div>
+          <div class="keep-badge">✅ Solar-Specific — Keep as-is</div>
+        </div>
+      </div>
+
+    </div><!-- /replaceGrid -->
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section id="roi">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">💰 ROI Estimator</span>
+      <h2>Calculate Your Copilot ROI</h2>
+      <p>See the estimated time and dollar savings Microsoft 365 Copilot could deliver for Big Sun Solar's team.</p>
+    </div>
+
+    <div class="roi-card">
+      <div class="roi-inputs">
+        <div class="roi-input-group">
+          <label>👥 Number of Employees</label>
+          <input type="number" id="roi-employees" value="44" min="1" max="1000"/>
+        </div>
+        <div class="roi-input-group">
+          <label>💵 Avg Hourly Rate (USD)</label>
+          <input type="number" id="roi-salary" value="35" min="10" max="500"/>
+        </div>
+        <div class="roi-input-group">
+          <label>⏰ Hours Saved per Employee per Week: <span class="slider-val" id="slider-display">5</span>h</label>
+          <div class="slider-wrap">
+            <input type="range" id="roi-hours" min="1" max="15" value="5" oninput="document.getElementById('slider-display').textContent=this.value"/>
+          </div>
+        </div>
+      </div>
+      <button class="roi-calc-btn" onclick="calculateROI()">🚀 Calculate My Savings</button>
+      <div class="roi-results">
+        <div class="roi-result">
+          <div class="r-val" id="res-weekly">-</div>
+          <div class="r-lbl">Hours Saved / Week</div>
+        </div>
+        <div class="roi-result">
+          <div class="r-val" id="res-annual-hrs">-</div>
+          <div class="r-lbl">Hours Saved / Year</div>
+        </div>
+        <div class="roi-result">
+          <div class="r-val" id="res-annual-dollar">-</div>
+          <div class="r-lbl">Annual $ Value Saved</div>
+        </div>
+        <div class="roi-result roi-payback">
+          <div class="r-val" id="res-payback">-</div>
+          <div class="r-lbl">🏆 Copilot Pays for Itself in X Days</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GET STARTED -->
+<section id="started">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">🚀 Next Steps</span>
+      <h2>Ready to Transform Big Sun Solar?</h2>
+      <p>Here's how to get started with Microsoft 365 Copilot — three simple steps to AI-powered productivity.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>🔍 License Assessment</h3>
+        <p>Review your current M365 subscription tier and identify which employees would benefit most from Copilot. With 44 users, we'll find the right licensing mix for your team.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>🔄 Migration Planning</h3>
+        <p>Create a phased plan to migrate from Slack, Zoom, Dropbox, and Google Workspace to Microsoft 365 — using Microsoft's free Migration Manager to minimize disruption.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>🎓 Copilot Enablement</h3>
+        <p>Launch a Big Sun Solar-specific Copilot training program focused on solar proposals, project tracking, and client communications to maximize ROI from day one.</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="avatar">JW</div>
+      <h3>James Wood</h3>
+      <div class="role">Microsoft 365 Copilot Solution Engineer · San Antonio, TX<br>
+      <strong style="color: var(--gold);">Your dedicated Copilot SE for Big Sun Solar</strong></div>
+      <p style="font-size:0.9rem; color: rgba(255,255,255,0.7); margin-bottom:1rem;">Ready to walk through a live Copilot demo tailored to Big Sun Solar's workflows. Let's connect!</p>
+      <a href="mailto:jameswood@microsoft.com">📧 jameswood@microsoft.com</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logos">☀️ 🤝 🟦</div>
+  <p><strong>Big Sun Solar</strong> × <strong>Microsoft 365 Copilot</strong></p>
+  <p style="margin-top:6px;">200 E Grayson St, San Antonio, TX 78215 · Commercial Solar for Texas Since 2015</p>
+  <p style="margin-top:6px; font-size:0.75rem;">Prepared by James Wood, Microsoft Copilot Solution Engineer · March 2026</p>
+</footer>
+
+<script>
+  // ======== FILTER BUTTONS ========
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      document.querySelectorAll('.uc-card').forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-dept') === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // ======== ROI CALCULATOR ========
+  function animateValue(el, start, end, duration, isCurrency, suffix) {
+    let startTime = null;
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(start + (end - start) * ease);
+      if (isCurrency) {
+        el.textContent = '$' + current.toLocaleString();
+      } else {
+        el.textContent = current.toLocaleString() + (suffix || '');
+      }
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function calculateROI() {
+    const employees = parseInt(document.getElementById('roi-employees').value) || 44;
+    const hourlyRate = parseFloat(document.getElementById('roi-salary').value) || 35;
+    const hoursSaved = parseInt(document.getElementById('roi-hours').value) || 5;
+
+    const weeklyHours = employees * hoursSaved;
+    const annualHours = weeklyHours * 52;
+    const annualDollars = annualHours * hourlyRate;
+    const copilotCostMonthly = 30 * employees;
+    const copilotCostAnnual = copilotCostMonthly * 12;
+    const dailySavings = annualDollars / 365;
+    const paybackDays = Math.ceil(copilotCostAnnual / dailySavings);
+
+    animateValue(document.getElementById('res-weekly'), 0, weeklyHours, 800, false, ' hrs');
+    animateValue(document.getElementById('res-annual-hrs'), 0, annualHours, 1000, false, ' hrs');
+    animateValue(document.getElementById('res-annual-dollar'), 0, annualDollars, 1200, true, '');
+    animateValue(document.getElementById('res-payback'), 0, paybackDays, 900, false, ' days');
+  }
+
+  // Run default calculation on load
+  window.addEventListener('load', () => setTimeout(calculateROI, 500));
+
+  // ======== INTERSECTION OBSERVER ANIMATIONS ========
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.uc-card, .replace-card, .step-card').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
